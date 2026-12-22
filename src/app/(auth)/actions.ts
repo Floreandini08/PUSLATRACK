@@ -56,6 +56,9 @@ export async function registerAction(
   if (!["atlet", "pelatih"].includes(role)) {
     return { ok: false, message: "Peran tidak valid." };
   }
+  if (!caborId) {
+    return { ok: false, message: "Cabang olahraga wajib dipilih." };
+  }
   if (password.length < 6) {
     return { ok: false, message: "Kata sandi minimal 6 karakter." };
   }

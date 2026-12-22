@@ -5,7 +5,7 @@ import { useFormStatus } from "react-dom";
 import Link from "next/link";
 import { Loader2, UserPlus } from "lucide-react";
 import { registerAction } from "../actions";
-import type { ActionResult, Cabor } from "@/lib/types";
+import type { ActionResult } from "@/lib/types";
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -28,7 +28,7 @@ function SubmitButton() {
 const inputClass =
   "w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-200 transition";
 
-export default function RegisterForm({ cabor }: { cabor: Cabor[] }) {
+export default function RegisterForm({ cabor }: { cabor: { id: string; nama: string }[] }) {
   const [role, setRole] = useState<"atlet" | "pelatih">("atlet");
   const [state, formAction] = useActionState<ActionResult | null, FormData>(
     registerAction,
@@ -110,14 +110,21 @@ export default function RegisterForm({ cabor }: { cabor: Cabor[] }) {
           <label htmlFor="cabor_id" className="block text-sm font-medium text-slate-700 mb-1.5">
             Cabang Olahraga
           </label>
-          <select id="cabor_id" name="cabor_id" className={inputClass} defaultValue="">
-            <option value="">-- Pilih Cabor --</option>
+          <select id="cabor_id" name="cabor_id" required className={inputClass} defaultValue="">
+            <option value="" disabled>
+              {cabor.length === 0 ? "Cabor tidak tersedia" : "-- Pilih Cabor --"}
+            </option>
             {cabor.map((c) => (
               <option key={c.id} value={c.id}>
                 {c.nama}
               </option>
             ))}
           </select>
+          {cabor.length === 0 && (
+            <p className="text-xs text-red-600 mt-1.5">
+              Daftar cabor gagal dimuat. Muat ulang halaman atau hubungi admin.
+            </p>
+          )}
         </div>
 
         <div>

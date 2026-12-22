@@ -44,7 +44,7 @@ create table if not exists public.profiles (
 create index if not exists idx_profiles_role on public.profiles(role);
 create index if not exists idx_profiles_cabor on public.profiles(cabor_id);
 
-comment on table public.profiles is 'Profil pengguna (atlet, pelatih, admin)'];
+comment on table public.profiles is 'Profil pengguna (atlet, pelatih, admin)';
 
 -- ------------------------------------------------------------
 -- 3. TABEL SESI LATIHAN (Menggantikan pencatatan manual)
@@ -223,6 +223,9 @@ alter table public.program_latihan enable row level security;
 -- CABOR
 drop policy if exists "cabor_select" on public.cabor;
 create policy "cabor_select" on public.cabor for select to authenticated using (true);
+
+drop policy if exists "cabor_select_anon" on public.cabor;
+create policy "cabor_select_anon" on public.cabor for select to anon using (aktif = true);
 
 drop policy if exists "cabor_insert" on public.cabor;
 create policy "cabor_insert" on public.cabor for insert to authenticated using (public.is_admin()) with check (public.is_admin());

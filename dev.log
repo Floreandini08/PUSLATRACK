@@ -1,0 +1,18 @@
+
+> puslattrack@0.1.0 dev
+> next dev
+
+▲ Next.js 16.4.2 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://10.216.236.73:3000
+- Environments: .env.local
+✓ Ready in 1300ms
+✓ Running next.config.ts took 604ms
+
+○ Compiling / ...
+ GET / 200 in 7.5s (next.js: 6.7s, proxy.ts: 485ms, application-code: 350ms)
+ GET /login 200 in 1363ms (next.js: 1272ms, proxy.ts: 7ms, application-code: 84ms)
+ GET /login?redirectTo=%2Fdashboard 200 in 77ms (next.js: 21ms, proxy.ts: 4ms, application-code: 52ms)
+ GET / 200 in 354ms (next.js: 86ms, proxy.ts: 17ms, application-code: 250ms)
+ GET /login 200 in 141ms (next.js: 67ms, proxy.ts: 22ms, application-code: 52ms)
+ GET /register 200 in 10.6s (next.js: 2.4s, proxy.ts: 25ms, application-code: 8.1s)

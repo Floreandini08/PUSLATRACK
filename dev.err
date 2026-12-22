@@ -1,0 +1,4 @@
+⚠ Warning: Next.js ignored package-lock.json in D:\APPS\PUSLATRACK because it is outside the current Git repository (D:\APPS\PUSLATRACK\puslattrack).
+ To use this directory, set `turbopack.root` in your Next.js config.
+
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior

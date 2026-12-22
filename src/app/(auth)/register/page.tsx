@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
-import type { Cabor } from "@/lib/types";
 import RegisterForm from "./RegisterForm";
 
 export const metadata: Metadata = {
@@ -13,15 +12,25 @@ export const dynamic = "force-dynamic";
 export default async function RegisterPage() {
   const supabase = await createClient();
 
-  let cabor: Cabor[] = [];
+  let cabor: { id: string; nama: string }[] = [];
   try {
-    const { data } = await supabase
-      .from("cabor")
-      .select("*")
-      .eq("aktif", true)
+    const { data, error } = await supabase
+      .from("cabang_olahraga")
+      .select("id, nama")
       .order("nama");
-    cabor = (data ?? []) as Cabor[];
-  } catch {
+    if (error) {
+      console.error(
+        "Gagal memuat daftar cabor:",
+        error.code,
+        error.message,
+        error.details
+      );
+      cabor = [];
+    } else {
+      cabor = data ?? [];
+    }
+  } catch (err) {
+    console.error("Gagal memuat daftar cabor:", err);
     cabor = [];
   }
 
