@@ -95,14 +95,14 @@ export default function RegisterForm({ cabor }: { cabor: { id: string; nama: str
             htmlFor="identitas"
             className="block text-sm font-medium text-slate-700 mb-1.5"
           >
-            {role === "atlet" ? "Nomor Identitas Atlet (NIM)" : "Nomor Identitas Pelatih"}
+            {role === "atlet" ? "Nomor Identitas Atlet (NIK)" : "Nomor Identitas Pelatih"}
           </label>
           <input
             id="identitas"
             name="identitas"
             required={role === "atlet"}
             className={inputClass}
-            placeholder={role === "atlet" ? "25061574030" : "Nomor identitas / NPDS"}
+            placeholder={role === "atlet" ? "3578XXXXXXXXXXXXX" : "Nomor identitas / NPDS"}
           />
         </div>
 
@@ -145,7 +145,7 @@ export default function RegisterForm({ cabor }: { cabor: { id: string; nama: str
             required
             autoComplete="email"
             className={inputClass}
-            placeholder="nama@puslatkot.id"
+            placeholder="nama@gmail.com"
           />
         </div>
 
